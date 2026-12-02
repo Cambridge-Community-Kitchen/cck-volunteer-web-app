@@ -211,7 +211,7 @@ const NAV_ITEMS = [
   },
   {
     label: 'Volunteer Info',
-    href: 'https://bit.ly/CCKwelcomepack',
+    href: 'https://link.cckitchen.uk/new-volunteer-welcome-pack',
     newWindow: true,
   }, */
 ];

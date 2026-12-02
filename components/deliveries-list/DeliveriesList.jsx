@@ -179,7 +179,7 @@ const DeliveriesList = ({ date, id_ref: idRef, passcode, mode, basePath }) => {
         <Button
           as="a"
           mx="auto"
-          href="https://bit.ly/CCKroutedebrief"
+          href="https://link.cckitchen.uk/delivery-debrief"
           leftIcon={<FaWpforms />}
           colorScheme="purple"
           target="_blank"

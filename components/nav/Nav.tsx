@@ -12,13 +12,13 @@ import {
   Popover,
   useDisclosure,
 } from '@chakra-ui/react';
-import classnames from 'classnames';
+import classnames    from 'classnames';
 import { setCookie } from 'cookies-next';
-import Image from 'next/image';
-import NextLink from 'next/link';
+import Image         from 'next/image';
+import NextLink      from 'next/link';
 import { useRouter } from 'next/router';
-import type React from 'react';
-import styles from './Nav.module.scss';
+import type React    from 'react';
+import styles        from './Nav.module.scss';
 
 /**
  * The navigation bar which appears at the top of the screen
@@ -27,7 +27,7 @@ import styles from './Nav.module.scss';
  */
 export default function Nav() {
   const { isOpen, onToggle } = useDisclosure();
-  const router = useRouter();
+  const router               = useRouter();
 
   const onLogout = async () => {
     setCookie('AuthJWT', '', { maxAge: 0 });
@@ -104,46 +104,46 @@ export default function Nav() {
 }
 
 const DesktopNav = ({ currentPathname }) => (
-  <Stack direction={'row'} spacing={4}>
-    {NAV_ITEMS.map(navItem => (
-      <Flex alignItems="center" key={navItem.label}>
-        <Popover trigger={'hover'} placement={'bottom-start'}>
-          {navItem.newWindow ? (
-            <Link as={NextLink} href={navItem.href} passHref>
-              <a
-                className={classnames(
-                  styles.navLink,
-                  currentPathname === navItem.href && styles.active
-                )}
-                target="_blank"
-              >
-                {navItem.label}
-              </a>
-            </Link>
-          ) : (
-            <Link as={NextLink} href={navItem.href}>
-              <a
-                className={classnames(
-                  styles.navLink,
-                  currentPathname === navItem.href && styles.active
-                )}
-              >
-                {navItem.label}
-              </a>
-            </Link>
-          )}
-        </Popover>
-      </Flex>
-    ))}
-  </Stack>
+    <Stack direction={'row'} spacing={4}>
+      {NAV_ITEMS.map(navItem => (
+        <Flex alignItems="center" key={navItem.label}>
+          <Popover trigger={'hover'} placement={'bottom-start'}>
+            {navItem.newWindow ? (
+              <Link as={NextLink} href={navItem.href} passHref>
+                <a
+                  className={classnames(
+                    styles.navLink,
+                    currentPathname === navItem.href && styles.active
+                  )}
+                  target="_blank"
+                >
+                  {navItem.label}
+                </a>
+              </Link>
+            ) : (
+              <Link as={NextLink} href={navItem.href}>
+                <a
+                  className={classnames(
+                    styles.navLink,
+                    currentPathname === navItem.href && styles.active
+                  )}
+                >
+                  {navItem.label}
+                </a>
+              </Link>
+            )}
+          </Popover>
+        </Flex>
+      ))}
+    </Stack>
 );
 
 const MobileNav = () => (
-  <Stack bg={'white'} p={4} display={{ md: 'none' }}>
-    {NAV_ITEMS.map(navItem => (
-      <MobileNavItem key={navItem.label} {...navItem} />
-    ))}
-  </Stack>
+    <Stack bg={'white'} p={4} display={{ md: 'none' }}>
+      {NAV_ITEMS.map(navItem => (
+        <MobileNavItem key={navItem.label} {...navItem} />
+      ))}
+    </Stack>
 );
 
 const MobileNavItem = ({ label, children, href }) => {
@@ -197,21 +197,21 @@ const MobileNavItem = ({ label, children, href }) => {
 };
 
 const NAV_ITEMS = [
-  /*  {
-      label: 'About',
-      href: '/about',
-    },
-    {
-      label: 'Events',
-      href: '/events',
-    },
-    {
-      label: 'Blog',
-      href: '/blog',
-    },
-    {
-      label: 'Volunteer Info',
-      href: 'https://link.cckitchen.uk/new-volunteer-welcome-pack',
-      newWindow: true,
-    }, */
+/*  {
+    label: 'About',
+    href: '/about',
+  },
+  {
+    label: 'Events',
+    href: '/events',
+  },
+  {
+    label: 'Blog',
+    href: '/blog',
+  },
+  {
+    label: 'Volunteer Info',
+    href: 'https://link.cckitchen.uk/new-volunteer-welcome-pack',
+    newWindow: true,
+  }, */
 ];

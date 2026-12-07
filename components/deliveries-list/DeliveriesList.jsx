@@ -34,6 +34,7 @@ const DeliveriesList = ({ date, id_ref: idRef, passcode, mode, basePath }) => {
   const [ displayDish, setDisplayDish ] = useState(false);
   const [ isLoading, setIsLoading ]     = useState(null);
   const [ routeData, setRouteData ]     = useState();
+  const [ userAgent, setUserAgent ]     = useState('');
 
   const dishes = [
     {
@@ -57,6 +58,11 @@ const DeliveriesList = ({ date, id_ref: idRef, passcode, mode, basePath }) => {
       });
     });
   }, [ basePath, date, idRef, passcode, mode ]);
+
+  useEffect(() => {
+    // eslint-disable-next-line no-undef
+    setUserAgent(window.navigator.userAgent);
+  }, []);
 
   const updateItemCompletion = useCallback(
     (id, value) => {
@@ -203,6 +209,7 @@ const DeliveriesList = ({ date, id_ref: idRef, passcode, mode, basePath }) => {
               markComplete={() => markItemComplete(index)}
               portions={portions.toString()}
               unmarkComplete={() => unmarkItemComplete(index)}
+              userAgent={userAgent}
             />
           );
         })}

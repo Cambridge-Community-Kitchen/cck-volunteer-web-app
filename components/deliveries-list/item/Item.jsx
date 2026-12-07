@@ -28,16 +28,20 @@ import React, { memo } from 'react';
 import styles          from './Item.module.scss';
 import { decode }      from 'pluscodes';
 
-const Item = ({ data, markComplete, portions, unmarkComplete }) => {
+const Item = ({ data, markComplete, portions, unmarkComplete, userAgent }) => {
   const encodedGoogleMapsUrl = `https://www.google.com/maps/place/${ encodeURIComponent(
     data.plusCode
   ) }`;
 
   const { latitude, longitude } = decode(String(data.plusCode).toUpperCase()) ?? {};
   const encodedOpenStreetMapUrl = `https://www.openstreetmap.org/directions?to=${latitude},${longitude}#map=19/${latitude}/${longitude}`;
+  const encodedAppleMapsUrl = `https://maps.apple.com/place?coordinate=${latitude},${longitude}&name=${ encodeURIComponent(data.address) }`
 
   const portionsString = portions > 1 ? 'portions' : 'portion';
   const { onCopy, hasCopied } = useClipboard(data.phone);
+
+  const isAndroid = /android/i.test(userAgent);
+  const isIOS = /(iphone|ipad|ipod)/i.test(userAgent);
 
   if (data?.completed) {
     return (
@@ -128,14 +132,23 @@ const Item = ({ data, markComplete, portions, unmarkComplete }) => {
                   Find front door
                 </MenuButton>
                 <MenuList colorScheme="teal" lineHeight={1.2}>
-                  <MenuItem
+                  {isAndroid && <MenuItem
                     as="a"
                     href={`geo:${ latitude },${ longitude }`}
                     icon={<ExternalLinkIcon h="3" w="3" />}
                   >
                     <div>Open in your default app</div>
+                    <small>(geo urls compatible apps)</small>
+                  </MenuItem>}
+                  {isIOS && <MenuItem
+                    as="a"
+                    href={encodedAppleMapsUrl}
+                    target="_blank"
+                    icon={<ExternalLinkIcon h="3" w="3" />}
+                  >
+                    <div>Open in Apple Maps</div>
                     <small>{ latitude },{ longitude }</small>
-                  </MenuItem>
+                  </MenuItem>}
                   <MenuItem
                     as="a"
                     href={encodedGoogleMapsUrl}
@@ -194,9 +207,9 @@ const Item = ({ data, markComplete, portions, unmarkComplete }) => {
                       Text Message
                     </MenuItem>
                   )}
-                  <MenuItem 
+                  <MenuItem
                     onClick={onCopy}
-                    closeOnSelect={false} 
+                    closeOnSelect={false}
                     color={hasCopied ? "green.500" : "inherit"}
                     fontWeight={hasCopied ? "semibold" : "normal"}
                     icon={<CopyIcon h="3" w="3" />}

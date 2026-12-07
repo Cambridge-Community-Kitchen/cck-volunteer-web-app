@@ -121,7 +121,7 @@ const DeliveriesList = ({ date, id_ref: idRef, passcode, mode, basePath }) => {
           </Text>
         </Box>
       </Box>
-      {displayDish && dishes.length && dishes.map(
+      {displayDish && dishes.length > 0 && dishes.map(
         dish => (
           <Dish
             dish_info={dish.info}

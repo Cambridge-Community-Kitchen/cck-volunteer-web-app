@@ -56,12 +56,12 @@ const buildRoutePreviewLinks = (routeData) => {
     const firstDrop = index === 0 ? index + 1 : index;
     const lastDrop = index === 0 ? index + selectedPlusCodes.length - 1 : index + selectedPlusCodes.length - 2;
 
-    let toText = `drops ${firstDrop} - ${lastDrop}`;
+    let toText = `to drops ${firstDrop} - ${lastDrop}`;
     if (firstDrop === uniquePlusCodesAndLockonStartAndFinish.length - 2) {
       // pluscodes is unique
       toText = ``;
     } else if (lastDrop - firstDrop === 1) {
-      toText = `drop ${lastDrop}`;
+      toText = `to drop ${lastDrop}`;
     }
     const endText =  index !== 0 ? `back to Lockon` : undefined;
 

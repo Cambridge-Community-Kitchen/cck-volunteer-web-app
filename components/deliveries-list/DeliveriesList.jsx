@@ -35,17 +35,13 @@ const buildRoutePreviewLinks = (routeData) => {
   const googleRouteBaseUrl = 'https://www.google.com/maps/dir';
 
   const originForUrl       = 'The Lockon, Fair Street, Cambridge';
-  console.log(`routeData.deliveries.length`, routeData.deliveries.length)
   const uniquePlusCodesAndLockonStartAndFinish = [ originForUrl, ...new Set(routeData.deliveries.map(item => addPlusCodePrefix(item.plus_code))), originForUrl ].map(encodeURIComponent);
-
-  console.log(`uniquePlusCodesAndLockonStartAndFinish.length`, uniquePlusCodesAndLockonStartAndFinish.length)
 
   const googleRouteUrls    = [];
   const chunkSize          = MAX_DROPS_PER_GOOGLE_MAPS_ROUTE;
 
   for (let index = 0; index < uniquePlusCodesAndLockonStartAndFinish.length; index += chunkSize - 1) {
     const selectedPlusCodes = uniquePlusCodesAndLockonStartAndFinish.slice(index, index + chunkSize);
-    console.log(`selectedPlusCodes`, selectedPlusCodes);
 
     const origin = selectedPlusCodes.at(0);
     const destination = selectedPlusCodes.at(-1);

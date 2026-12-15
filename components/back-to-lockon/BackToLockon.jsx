@@ -1,4 +1,4 @@
-import { ArrowForwardIcon, ChevronDownIcon, ExternalLinkIcon } from '@chakra-ui/icons';
+import { ChevronDownIcon, ExternalLinkIcon } from '@chakra-ui/icons';
 import { Flex, Button, Menu, MenuButton, MenuList, MenuItem }     from '@chakra-ui/react';
 import React                from 'react';
 
